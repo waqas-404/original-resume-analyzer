@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .forms import ResumeAnalysisForm
 from .models import ResumeAnalysis
@@ -97,6 +97,13 @@ def history(request):
     analyses = ResumeAnalysis.objects.all()[:10]
     return render(request, 'analyzer/history.html', {'analyses': analyses})
 
+def delete_analysis(request, pk):
+    """Delete a specific analysis"""
+    if request.method == 'POST':
+        analysis = get_object_or_404(ResumeAnalysis, pk=pk)
+        analysis.delete()
+        messages.success(request, 'Analysis deleted successfully!')
+    return redirect('history')
 
 def login_view(request):
     if request.method == "POST":
