@@ -2,6 +2,8 @@
 
 A powerful Django-based web application that uses AI and Machine Learning to analyze resumes against job descriptions, providing instant compatibility scores and actionable insights.
 
+🔗 **Live Demo:** [ai-resume-analyzer-jbuu.onrender.com](https://ai-resume-analyzer-jbuu.onrender.com)
+
 ## ✨ Features
 
 - **Smart Resume Matching**: Upload your resume (PDF) and paste a job description to get an instant compatibility score
